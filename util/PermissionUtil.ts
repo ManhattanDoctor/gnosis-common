@@ -124,6 +124,10 @@ export class PermissionUtil {
         return item.type === FileType.VIDEO;
     }
 
+    public static fileIsCanPublishToGroup(item: Pick<File, 'type'>): boolean {
+        return item.type !== FileType.DIRECTORY && item.type !== FileType.LINK;
+    }
+
     public static fileIsCanLinkAdd(item: File): boolean {
         return item.type !== FileType.LINK && item.type !== FileType.DIRECTORY;
     }

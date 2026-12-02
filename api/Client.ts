@@ -501,6 +501,14 @@ export class Client extends OpenIdTokenRefreshableTransport {
         return TransformUtil.toClass(File, item);
     }
 
+    public async fileGroupAdd(id: number, groupId: number): Promise<void> {
+        return this.call<void>(`${FILE_URL}/${id}/group/${groupId}`, { method: 'put' });
+    }
+
+    public async fileGroupRemove(id: number, groupId: number): Promise<void> {
+        return this.call<void>(`${FILE_URL}/${id}/group/${groupId}`, { method: 'delete' });
+    }
+
     public async fileRemove(id: number): Promise<void> {
         return this.call<void, number>(`${FILE_URL}/${id}`, { method: 'delete' });
     }

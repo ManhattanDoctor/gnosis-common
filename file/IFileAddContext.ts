@@ -3,6 +3,7 @@ import { ApiPropertyOptional } from '@ts-core/swagger';
 
 /** Defaults for newly created results. Undefined inherits; null directory means root; [] clears tags. */
 export interface IFileOutputSettings {
+    groupId?: number | null;
     directory?: string | null;
     tags?: Array<string>;
 }
@@ -18,6 +19,7 @@ export interface IFileOrigin {
     kind: FileOriginKind;
     generation?: IFileGeneration;
     operationId?: string;
+    groupFallback?: boolean;
     directoryFallback?: boolean;
     sourceFileIds?: Array<number>;
 }
@@ -31,6 +33,9 @@ export interface IFileAddContext extends IFileOutputSettings {
 }
 
 export class FileOutputSettingsDto implements IFileOutputSettings {
+    @ApiPropertyOptional({ type: Number, nullable: true })
+    public groupId?: number | null;
+
     @ApiPropertyOptional({ type: String, nullable: true, description: 'UID directory path; null means root' })
     public directory?: string | null;
 
@@ -41,6 +46,9 @@ export class FileOutputSettingsDto implements IFileOutputSettings {
 export class FileOriginDto implements IFileOrigin {
     @ApiPropertyOptional({ type: FileGenerationDto, description: 'Immutable validated request for this generated file; absent on older files' })
     public generation?: IFileGeneration;
+
+    @ApiPropertyOptional({ description: 'Requested team became unavailable before saving' })
+    public groupFallback?: boolean;
 
     @ApiPropertyOptional({ description: 'Requested folder disappeared; generated result was saved in root' })
     public directoryFallback?: boolean;

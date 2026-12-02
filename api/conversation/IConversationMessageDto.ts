@@ -1,5 +1,5 @@
 import { IAiToolConnection } from '../../ai/IAiToolConnection';
-import { IFileReference } from '../../file';
+import { IFileOutputSettings, IFileReference } from '../../file';
 import { ITraceable } from '@ts-core/common';
 import { ConversationMessage, ConversationMessageRole } from '../../conversation';
 
@@ -15,6 +15,7 @@ export interface IConversationMessageAddDto extends ITraceable {
 export type IConversationMessageAddDtoResponse = ConversationMessage;
 
 export interface IConversationRequestSettings {
+    fileOutput?: IFileOutputSettings;
     /** Дополнительные инструкции только текущего запуска, не текст сообщения. */
     instructions?: string;
     /** Отключает инструменты только для текущего сообщения. */
