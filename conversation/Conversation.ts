@@ -1,4 +1,5 @@
 import { IFileOutputSettings, FileOutputSettingsDto } from '../file/IFileAddContext';
+import { Payer, IPayer } from '../group/Payer';
 import { IPreview, PreviewDto, PreviewMode } from '../preview';
 import { Type } from 'class-transformer';
 import * as _ from 'lodash';
@@ -26,6 +27,9 @@ export class Conversation {
 
     @ApiProperty({ description: 'Whether the conversation is archived', default: false })
     public isArchived: boolean;
+
+    @ApiPropertyOptional({ type: Payer, nullable: true })
+    public payer?: IPayer | null;
 
     @ApiPropertyOptional({ type: FileOutputSettingsDto, description: 'Default folder and tags for new generated files' })
     public fileOutput?: IFileOutputSettings;

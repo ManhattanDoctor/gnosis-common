@@ -104,6 +104,7 @@ export interface IPaymentTransactionDetails {
     options?: AiModelOptions;
     consumption?: AiModelConsumption;
     correction?: IPaymentCorrectionDetails;
+    purchase?: { clientId: string; merchantId: string; merchantOperationId: string };
     source?: IPaymentTransactionSource;
 }
 

@@ -12,7 +12,7 @@ import { ITaskApiResponse, ITaskDto, ITaskProgress, ITaskTaskResponse } from './
 import { IAiModelGetDtoResponse, IAiModelGetDto, IAiModelListDto, IAiModelListDtoResponse, IAiModelEditDto, IAiModelRecordListDto, IAiModelRecordListDtoResponse } from './ai'
 import { IConversationPatchDto, IConversationPatchDtoResponse, IConversationAddDto, IConversationAddDtoResponse, IConversationEditDto, IConversationEditDtoResponse, IConversationGetDtoResponse, IConversationListDto, IConversationListDtoResponse, IConversationMessageAddDto, IConversationMessageAddDtoResponse, IConversationMessageListDto, IConversationMessageListDtoResponse } from './conversation';
 import { IPaymentListDto, IPaymentListDtoResponse, IPaymentTransactionListDto, IPaymentTransactionListDtoResponse } from './payment';
-import { CoinStatusGetDtoResponse, ICoinAccountsGetDtoResponse, ICoinBalanceEditDto, ICoinStatusGetDto } from './coin';
+import { CoinStatusGetDtoResponse, ICoinAccountsGetDtoResponse, ICoinBalanceEditDto, ICoinBalanceAddDto, ICoinBalanceAddDtoResponse, ICoinStatusGetDto } from './coin';
 import { IFileTagListDto, IFileTagListDtoResponse, IFileBufferAddDto, IFileAddDtoResponse, IFileListDto, IFileListDtoResponse, IFileGetDtoResponse, IFileContentVectorSearchDtoResponse, IFileContentVectorSearchDto, IFileContentVectorSplitDtoResponse, IFileContentAnonymizeDto, IFileContentAnonymizeDtoResponse, IFileContentDeanonymizeDto, IFileContentDeanonymizeDtoResponse, IFileContentVectorGetDtoResponse, IFileEditDto, IFileEditDtoResponse, IFileLinkAddDto, IFileDirectoryAddDto, IFileContentVectorAddDto, IFileContentVectorSplitDto } from './file';
 import { Conversation, ConversationMessage } from '../conversation';
 import { Payment, PaymentTransaction } from '../payment';
@@ -207,6 +207,10 @@ export class Client extends OpenIdTokenRefreshableTransport {
 
     public async coinAccountsGet(uid: UserUID): Promise<ICoinAccountsGetDtoResponse> {
         return this.call<ICoinAccountsGetDtoResponse>(`${COIN_URL}/${uid}/accounts`);
+    }
+
+    public async coinBalanceAdd(data: ICoinBalanceAddDto): Promise<ICoinBalanceAddDtoResponse> {
+        return this.call<ICoinBalanceAddDtoResponse, ICoinBalanceAddDto>(`${COIN_URL}/balance/add`, { data: TraceUtil.addIfNeed(data), method: 'post' });
     }
 
     public async coinBalanceEdit(data: ICoinBalanceEditDto): Promise<void> {
