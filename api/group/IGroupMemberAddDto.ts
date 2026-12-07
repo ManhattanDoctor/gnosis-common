@@ -1,12 +1,12 @@
+import { ICoinAmountLimit } from '../../coin/CoinAmountLimit';
 import { ITraceable } from '@ts-core/common';
-import { GroupMember, GroupMemberRole, GroupLimitPeriod } from '../../group';
+import { GroupMember, GroupMemberRole } from '../../group';
 
 export interface IGroupMemberAddDto extends ITraceable {
     groupId: number;
     userId: number;
     role?: GroupMemberRole;
-    limit?: string;
-    limitPeriod?: GroupLimitPeriod;
+    limit?: ICoinAmountLimit | null;
 }
 
 export type IGroupMemberAddDtoResponse = GroupMember;

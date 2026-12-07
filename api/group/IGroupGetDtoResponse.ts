@@ -1,12 +1,7 @@
-import { Group, GroupMember } from '../../group';
+import { GroupMember } from '../../group';
+import { IGroupListItem } from './IGroupListDtoResponse';
 
-/**
- * Группа с текущим остатком кошелька. `member` — членство запрашивающего
- * пользователя (его лимит), если он участник, а не владелец. `members` —
- * полный список участников, виден только владельцу и администратору.
- */
-export interface IGroupGetDtoResponse extends Group {
-    budget: string;
-    member?: GroupMember;
+/** Карточка команды с составом, доступным запрашивающему пользователю. */
+export interface IGroupGetDtoResponse extends IGroupListItem {
     members?: Array<GroupMember>;
 }

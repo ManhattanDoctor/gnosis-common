@@ -1,8 +1,10 @@
-import { IGroupGetDtoResponse } from './IGroupGetDtoResponse';
+import { Group, GroupMember } from '../../group';
 
-/**
- * Список групп, доступных пользователю для оплаты: где он владелец либо
- * участник. Каждая — с остатком бюджета (и членством/лимитом, если участник).
- * Используется при выборе кошелька в момент запуска инструмента.
- */
-export type IGroupListDtoResponse = Array<IGroupGetDtoResponse>;
+/** Команда в списке кошельков, включая членство текущего пользователя. */
+export interface IGroupListItem extends Group {
+    budget: string;
+    memberCount: number;
+    member?: GroupMember;
+}
+
+export type IGroupListDtoResponse = Array<IGroupListItem>;

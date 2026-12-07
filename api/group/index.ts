@@ -5,3 +5,5 @@ export * from './IGroupListDtoResponse';
 export * from './IGroupMemberAddDto';
 export * from './IGroupMemberEditDto';
 export * from './IGroupBudgetAddDto';
+export * from './IGroupInvitationAddDto';
+export * from './IGroupInvitationEditDto';

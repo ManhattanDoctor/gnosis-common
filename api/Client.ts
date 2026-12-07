@@ -8,7 +8,7 @@ import { TransportHttp, TransformUtil, ILogger, LoggerLevel, TraceUtil } from '@
 import { IOAuthPopUpDto } from '@ts-core/oauth';
 import { IInitDto, IInitDtoResponse, ILoginDto, ILoginDtoResponse } from './login';
 import { IUserGetDtoResponse, IUserEditDto, IUserEditDtoResponse, UserUID, IUserListDto, IUserListDtoResponse } from './user';
-import { ITaskApiResponse, ITaskDto, ITaskProgress, ITaskTaskResponse } from './task';
+import { ITaskEstimateDto, ITaskEstimateDtoResponse, ITaskApiResponse, ITaskDto, ITaskProgress, ITaskTaskResponse } from './task';
 import { IAiModelGetDtoResponse, IAiModelGetDto, IAiModelListDto, IAiModelListDtoResponse, IAiModelEditDto, IAiModelRecordListDto, IAiModelRecordListDtoResponse } from './ai'
 import { IConversationPatchDto, IConversationPatchDtoResponse, IConversationAddDto, IConversationAddDtoResponse, IConversationEditDto, IConversationEditDtoResponse, IConversationGetDtoResponse, IConversationListDto, IConversationListDtoResponse, IConversationMessageAddDto, IConversationMessageAddDtoResponse, IConversationMessageListDto, IConversationMessageListDtoResponse } from './conversation';
 import { IPaymentListDto, IPaymentListDtoResponse, IPaymentTransactionListDto, IPaymentTransactionListDtoResponse } from './payment';
@@ -30,8 +30,8 @@ import { IMcpServerAddDto, IMcpServerAddDtoResponse, IMcpServerEditDto, IMcpServ
 import { McpServer } from '../mcp';
 import { IUserTokenAddDto, IUserTokenAddDtoResponse, IUserTokenEditDto, IUserTokenEditDtoResponse, IUserTokenGetDtoResponse, IUserTokenListDto, IUserTokenListDtoResponse } from './userToken';
 import { IToolConvertDto, IToolConvertDtoResponse } from './tool';
-import { IGroupAddDto, IGroupAddDtoResponse, IGroupEditDto, IGroupEditDtoResponse, IGroupGetDtoResponse, IGroupListDtoResponse, IGroupBudgetAddDto, IGroupMemberAddDto, IGroupMemberAddDtoResponse, IGroupMemberEditDto, IGroupMemberEditDtoResponse } from './group';
-import { Group } from '../group';
+import { IGroupInvitationEditDto, IGroupInvitationAddDto, IGroupAddDto, IGroupAddDtoResponse, IGroupEditDto, IGroupEditDtoResponse, IGroupGetDtoResponse, IGroupListDtoResponse, IGroupBudgetAddDto, IGroupMemberAddDto, IGroupMemberAddDtoResponse, IGroupMemberEditDto, IGroupMemberEditDtoResponse } from './group';
+import { Group, GroupInvitation } from '../group';
 
 export class Client extends OpenIdTokenRefreshableTransport {
 
@@ -362,6 +362,23 @@ export class Client extends OpenIdTokenRefreshableTransport {
         return this.call<void, IGroupBudgetAddDto>(`${GROUP_URL}/${data.groupId}/budget`, { data: TraceUtil.addIfNeed(data), method: 'post' });
     }
 
+    public async groupInvitationAdd(data: IGroupInvitationAddDto): Promise<void> {
+        return this.call(`${GROUP_URL}/${data.groupId}/invitation`, { method: 'post', data });
+    }
+
+    public async groupInvitationList(groupId: number): Promise<Array<GroupInvitation>> {
+        let items = await this.call<Array<GroupInvitation>>(`${GROUP_URL}/${groupId}/invitation`);
+        return items.map(item => TransformUtil.toClass(GroupInvitation, item));
+    }
+
+    public async groupInvitationEdit(groupId: number, id: number, data: IGroupInvitationEditDto): Promise<void> {
+        return this.call(`${GROUP_URL}/${groupId}/invitation/${id}`, { method: 'put', data });
+    }
+
+    public async groupInvitationRemove(groupId: number, id: number): Promise<void> {
+        return this.call(`${GROUP_URL}/${groupId}/invitation/${id}`, { method: 'delete' });
+    }
+
     public async groupMemberAdd(data: IGroupMemberAddDto): Promise<IGroupMemberAddDtoResponse> {
         return this.call<IGroupMemberAddDtoResponse, IGroupMemberAddDto>(`${GROUP_URL}/${data.groupId}/member`, { data: TraceUtil.addIfNeed(data), method: 'post' });
     }
@@ -553,6 +570,10 @@ export class Client extends OpenIdTokenRefreshableTransport {
 
     public async task<V extends ITaskTaskResponse = ITaskTaskResponse>(data: ITaskDto, timeout: number = AI_MODEL_TIMEOUT): Promise<ITaskApiResponse<V>> {
         return this.call<ITaskApiResponse<V>, ITaskDto>(TASK_URL, { data: TraceUtil.addIfNeed(data), method: 'post' }, { timeout });
+    }
+
+    public async taskEstimate(data: ITaskEstimateDto): Promise<ITaskEstimateDtoResponse> {
+        return this.call<ITaskEstimateDtoResponse, ITaskEstimateDto>(`${TASK_URL}/estimate`, { data, method: 'post' });
     }
 
     public async taskCost(operationId: string): Promise<IAiTaskCost> {

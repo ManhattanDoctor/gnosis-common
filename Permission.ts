@@ -4,7 +4,6 @@ export enum ResourceType {
     AGENT_GRAPH = 'agent-graph',
     AGENT_GRAPH_RUN = 'agent-graph-run',
     GROUP = 'group',
-    GROUP_BUDGET = 'group-budget',
     PAYMENT = 'payment',
     PAYMENT_TRANSACTION = 'payment-transaction',
     USER_TOKEN = 'user-token',

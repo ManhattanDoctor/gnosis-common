@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@ts-core/swagger';
-import { GroupLimitPeriod } from './GroupLimitPeriod';
+import { CoinAmountLimit, ICoinAmountLimit } from '../coin/CoinAmountLimit';
 import { User } from '../user';
 
 /**
@@ -19,9 +19,7 @@ export enum GroupMemberRole {
  * администратор группы напрямую — без приглашения и согласия участника (членство
  * даёт только привилегию тратить бюджет группы, ничего не отнимая).
  *
- * `limit` — предел расхода участника из бюджета группы, в рублях, в пределах
- * одного окна `limitPeriod`. `null` — без индивидуального лимита (ограничивает
- * только остаток группы). С началом нового периода отсчёт начинается заново.
+ * Индивидуальный предел расхода из бюджета группы задаётся в limit.value.
  */
 export class GroupMember {
     @ApiProperty({ description: 'Group member ID' })
@@ -36,11 +34,9 @@ export class GroupMember {
     @ApiProperty({ description: 'Member role', enum: GroupMemberRole })
     role: GroupMemberRole;
 
-    @ApiPropertyOptional({ description: 'Member spending limit in rubles per period, null — unlimited' })
-    limit?: string;
-
-    @ApiPropertyOptional({ description: 'Limit period: how often the limit resets', enum: GroupLimitPeriod })
-    limitPeriod?: GroupLimitPeriod;
+    @ApiPropertyOptional({ type: CoinAmountLimit })
+    @Type(() => CoinAmountLimit)
+    limit?: ICoinAmountLimit;
 
     @ApiProperty({ description: 'Creation date', type: Date })
     @Type(() => Date)
