@@ -7,3 +7,4 @@ export * from './IGroupMemberEditDto';
 export * from './IGroupBudgetAddDto';
 export * from './IGroupInvitationAddDto';
 export * from './IGroupInvitationEditDto';
+export * from './IGroupPaymentTransactionStatisticsGetDto';

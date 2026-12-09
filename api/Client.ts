@@ -1,3 +1,5 @@
+import { IPaymentTransactionStatisticsGetDto, IPaymentTransactionStatisticsGetDtoResponse, PaymentTransactionStatistics } from './payment';
+import { IGroupPaymentTransactionStatisticsGetDto, IGroupPaymentTransactionStatisticsGetDtoResponse } from './group';
 import { IOpenIdResource, OpenIdResources, OpenIdTokenUndefinedError, OpenIdTokenRefreshableTransport, IOpenIdTokenRefreshableManager, IOpenIdTokenRefreshable } from '@ts-core/openid-common';
 import { IFileDownloadGetDtoResponse } from './file';
 import { IArtifactListDto, IArtifactListDtoResponse } from './artifact';
@@ -235,6 +237,11 @@ export class Client extends OpenIdTokenRefreshableTransport {
         return item;
     }
 
+    public async paymentTransactionStatisticsGet(data: IPaymentTransactionStatisticsGetDto): Promise<IPaymentTransactionStatisticsGetDtoResponse> {
+        let items = await this.call<IPaymentTransactionStatisticsGetDtoResponse, IPaymentTransactionStatisticsGetDto>(`${PAYMENT_TRANSACTION_URL}/statistics`, { data: TraceUtil.addIfNeed(data) });
+        return TransformUtil.toClassMany(PaymentTransactionStatistics, items);
+    }
+
     // --------------------------------------------------------------------------
     //
     //  Agent Methods
@@ -351,6 +358,11 @@ export class Client extends OpenIdTokenRefreshableTransport {
 
     public async groupGet(id: number): Promise<IGroupGetDtoResponse> {
         return this.call<IGroupGetDtoResponse, number>(`${GROUP_URL}/${id}`);
+    }
+
+    public async groupPaymentTransactionStatisticsGet(groupId: number, data: IGroupPaymentTransactionStatisticsGetDto): Promise<IGroupPaymentTransactionStatisticsGetDtoResponse> {
+        let items = await this.call<IGroupPaymentTransactionStatisticsGetDtoResponse, IGroupPaymentTransactionStatisticsGetDto>(`${GROUP_URL}/${groupId}/paymentTransaction/statistics`, { data: TraceUtil.addIfNeed(data) });
+        return TransformUtil.toClassMany(PaymentTransactionStatistics, items);
     }
 
     public async groupRemove(id: number): Promise<void> {
