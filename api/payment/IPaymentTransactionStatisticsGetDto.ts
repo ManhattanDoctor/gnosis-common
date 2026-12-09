@@ -11,6 +11,12 @@ export interface IPaymentTransactionStatisticsGetDto extends ITraceable {
 }
 
 export class PaymentTransactionStatisticsTotal {
+    // --------------------------------------------------------------------------
+    //
+    //  Properties
+    //
+    // --------------------------------------------------------------------------
+
     @ApiProperty()
     public amount: string;
 
@@ -19,17 +25,35 @@ export class PaymentTransactionStatisticsTotal {
 }
 
 export class PaymentTransactionStatisticsInterval extends PaymentTransactionStatisticsTotal {
+    // --------------------------------------------------------------------------
+    //
+    //  Properties
+    //
+    // --------------------------------------------------------------------------
+
     @ApiProperty({ type: Date })
     @Type(() => Date)
     public date: Date;
 }
 
 export class PaymentTransactionStatisticsUser extends PaymentTransactionStatisticsTotal {
+    // --------------------------------------------------------------------------
+    //
+    //  Properties
+    //
+    // --------------------------------------------------------------------------
+
     @ApiProperty()
     public userId: number;
 }
 
 export class PaymentTransactionStatisticsModel {
+    // --------------------------------------------------------------------------
+    //
+    //  Properties
+    //
+    // --------------------------------------------------------------------------
+
     @ApiPropertyOptional({ type: 'object', properties: { provider: { type: 'string' }, model: { type: 'string' } } })
     public reference?: IAiModelReference;
 
@@ -38,6 +62,12 @@ export class PaymentTransactionStatisticsModel {
 }
 
 export class PaymentTransactionStatistics extends PaymentTransactionStatisticsTotal implements ICoinAmount {
+    // --------------------------------------------------------------------------
+    //
+    //  Properties
+    //
+    // --------------------------------------------------------------------------
+
     @ApiProperty({ enum: CoinId })
     public coinId: CoinId;
 
