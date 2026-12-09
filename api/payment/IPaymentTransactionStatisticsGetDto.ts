@@ -10,6 +10,25 @@ export interface IPaymentTransactionStatisticsGetDto extends ITraceable {
     period: TimePeriod;
 }
 
+export interface IManagementPaymentTransactionStatisticsGetDto extends IPaymentTransactionStatisticsGetDto {
+    userId?: number;
+    groupId?: number;
+}
+
+export class StatisticsGroup {
+    // --------------------------------------------------------------------------
+    //
+    //  Properties
+    //
+    // --------------------------------------------------------------------------
+
+    @ApiProperty()
+    public id: number;
+
+    @ApiProperty()
+    public name: string;
+}
+
 export class PaymentTransactionStatisticsTotal {
     // --------------------------------------------------------------------------
     //

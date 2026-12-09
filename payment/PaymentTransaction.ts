@@ -29,10 +29,11 @@ export enum PaymentTransactionType {
     // (debet CO-00, credit GR-00). Пополнение двумя путями:
     //   GROUP_TOP_UP — начисление администратором инстанса извне
     //     (debet GR-00, credit CO-00, личные балансы не трогаются);
-    //   GROUP_TOP_UP_PERSONAL — перевод администратором группы со своего
+    //   GROUP_TOP_UP_PERSONAL — перевод владельцем группы со своего
     //     личного баланса (debet GR-00, credit PR-00, списывает с PR-00).
     GROUP_TOP_UP = 'GROUP_TOP_UP',
     GROUP_TOP_UP_PERSONAL = 'GROUP_TOP_UP_PERSONAL',
+    GROUP_WITHDRAWAL = 'GROUP_WITHDRAWAL',
     GROUP_TOOL_PURCHASE = 'GROUP_TOOL_PURCHASE',
     GROUP_TASK_PURCHASE = 'GROUP_TASK_PURCHASE',
     GROUP_AGENT_PURCHASE = 'GROUP_AGENT_PURCHASE',

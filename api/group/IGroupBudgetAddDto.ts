@@ -1,12 +1,12 @@
 import { ITraceable } from '@ts-core/common';
 
-/** Источник пополнения бюджета группы */
+/** Исходный кошелёк перевода владельца */
 export enum GroupBudgetSource {
-    // Перевод администратором группы со своего личного баланса
     PERSONAL = 'PERSONAL',
+    GROUP = 'GROUP',
 }
 
-/** Перевод с личного счёта в бюджет группы. Сумма указывается в рублях. */
+/** Перевод между личным счётом владельца и бюджетом группы. Сумма указывается в рублях. */
 export interface IGroupBudgetAddDto extends ITraceable {
     groupId: number;
     amount: string;

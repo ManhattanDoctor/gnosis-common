@@ -1,4 +1,4 @@
-import { IPaymentTransactionStatisticsGetDto, IPaymentTransactionStatisticsGetDtoResponse, PaymentTransactionStatistics } from './payment';
+import { StatisticsGroup, IManagementPaymentTransactionStatisticsGetDto, IPaymentTransactionStatisticsGetDto, IPaymentTransactionStatisticsGetDtoResponse, PaymentTransactionStatistics } from './payment';
 import { IGroupPaymentTransactionStatisticsGetDto, IGroupPaymentTransactionStatisticsGetDtoResponse } from './group';
 import { IOpenIdResource, OpenIdResources, OpenIdTokenUndefinedError, OpenIdTokenRefreshableTransport, IOpenIdTokenRefreshableManager, IOpenIdTokenRefreshable } from '@ts-core/openid-common';
 import { IFileDownloadGetDtoResponse } from './file';
@@ -237,6 +237,15 @@ export class Client extends OpenIdTokenRefreshableTransport {
         return item;
     }
 
+    public async managementPaymentTransactionStatisticsGet(data: IManagementPaymentTransactionStatisticsGetDto): Promise<IPaymentTransactionStatisticsGetDtoResponse> {
+        let items = await this.call<IPaymentTransactionStatisticsGetDtoResponse, IManagementPaymentTransactionStatisticsGetDto>(MANAGEMENT_PAYMENT_STATISTICS_URL, { data: TraceUtil.addIfNeed(data) });
+        return TransformUtil.toClassMany(PaymentTransactionStatistics, items);
+    }
+
+    public async managementStatisticsGroupSearch(value: string): Promise<Array<StatisticsGroup>> {
+        return this.call<Array<StatisticsGroup>>(`${MANAGEMENT_PAYMENT_STATISTICS_URL}/groups/${encodeURIComponent(value)}`);
+    }
+
     public async paymentTransactionStatisticsGet(data: IPaymentTransactionStatisticsGetDto): Promise<IPaymentTransactionStatisticsGetDtoResponse> {
         let items = await this.call<IPaymentTransactionStatisticsGetDtoResponse, IPaymentTransactionStatisticsGetDto>(`${PAYMENT_TRANSACTION_URL}/statistics`, { data: TraceUtil.addIfNeed(data) });
         return TransformUtil.toClassMany(PaymentTransactionStatistics, items);
@@ -369,7 +378,7 @@ export class Client extends OpenIdTokenRefreshableTransport {
         return this.call<void, number>(`${GROUP_URL}/${id}`, { method: 'delete' });
     }
 
-    /** Пополнение кошелька группы (владелец или администратор) */
+    /** Перевод между кошельками группы и её владельца */
     public async groupBudgetAdd(data: IGroupBudgetAddDto): Promise<void> {
         return this.call<void, IGroupBudgetAddDto>(`${GROUP_URL}/${data.groupId}/budget`, { data: TraceUtil.addIfNeed(data), method: 'post' });
     }
@@ -749,6 +758,7 @@ export const INIT_URL = PREFIX + 'init';
 export const LOGIN_URL = PREFIX + 'login';
 export const LOGOUT_URL = PREFIX + 'logout';
 
+export const MANAGEMENT_PAYMENT_STATISTICS_URL = PREFIX + 'management/paymentTransaction/statistics';
 export const MANAGEMENT_USER_URL = PREFIX + 'management/user';
 export const MANAGEMENT_FILE_URL = PREFIX + 'management/file';
 export const MANAGEMENT_CONVERSATION_URL = PREFIX + 'management/conversation';
