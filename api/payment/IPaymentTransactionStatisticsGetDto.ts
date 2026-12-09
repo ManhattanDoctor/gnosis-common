@@ -1,7 +1,7 @@
 import { ITraceable } from '@ts-core/common';
 import { ApiProperty, ApiPropertyOptional } from '@ts-core/swagger';
 import { Type } from 'class-transformer';
-import { AiModel, IAiModelReference } from '../../ai';
+import { IAiModelReference } from '../../ai';
 import { CoinId, ICoinAmount, TimePeriod } from '../../coin';
 
 export interface IPaymentTransactionStatisticsGetDto extends ITraceable {
@@ -30,7 +30,7 @@ export class PaymentTransactionStatisticsUser extends PaymentTransactionStatisti
 }
 
 export class PaymentTransactionStatisticsModel {
-    @ApiPropertyOptional({ type: 'object', properties: { provider: { type: 'string', enum: Object.values(AiModel) }, model: { type: 'string' } } })
+    @ApiPropertyOptional({ type: 'object', properties: { provider: { type: 'string' }, model: { type: 'string' } } })
     public reference?: IAiModelReference;
 
     @ApiProperty()
