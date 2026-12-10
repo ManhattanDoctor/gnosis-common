@@ -71,6 +71,9 @@ export class PaymentTransaction implements ICoinAmount {
     @ApiPropertyOptional({ description: 'Group ID: set when the group wallet (GR-00) is the payer' })
     groupId?: number;
 
+    @ApiPropertyOptional({ description: 'Team shown in the current user’s operation history' })
+    group?: { id: number; name: string };
+
     @ApiPropertyOptional({ description: 'Transaction details', type: 'object' })
     details?: IPaymentTransactionDetails;
 

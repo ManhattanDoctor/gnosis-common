@@ -1,4 +1,5 @@
 export enum ResourceType {
+    ACTION = 'action',
     TASK = 'task',
     AGENT = 'agent',
     AGENT_GRAPH = 'agent-graph',

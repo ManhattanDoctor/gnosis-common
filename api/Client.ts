@@ -1,3 +1,5 @@
+import { Action } from '../action';
+import { IActionListDto, IActionListDtoResponse } from './action';
 import { StatisticsGroup, IManagementPaymentTransactionStatisticsGetDto, IPaymentTransactionStatisticsGetDto, IPaymentTransactionStatisticsGetDtoResponse, PaymentTransactionStatistics } from './payment';
 import { IGroupPaymentTransactionStatisticsGetDto, IGroupPaymentTransactionStatisticsGetDtoResponse } from './group';
 import { IOpenIdResource, OpenIdResources, OpenIdTokenUndefinedError, OpenIdTokenRefreshableTransport, IOpenIdTokenRefreshableManager, IOpenIdTokenRefreshable } from '@ts-core/openid-common';
@@ -668,6 +670,18 @@ export class Client extends OpenIdTokenRefreshableTransport {
     //
     // --------------------------------------------------------------------------
 
+    public async managementActionList(data?: IActionListDto): Promise<IActionListDtoResponse> {
+        let page = await this.call<IActionListDtoResponse, IActionListDto>(MANAGEMENT_ACTION_URL, { data });
+        page.items = TransformUtil.toClassMany(Action, page.items);
+        return page;
+    }
+
+    public async groupActionList(groupId: number, data?: IActionListDto): Promise<IActionListDtoResponse> {
+        let page = await this.call<IActionListDtoResponse, IActionListDto>(`${GROUP_URL}/${groupId}/action`, { data });
+        page.items = TransformUtil.toClassMany(Action, page.items);
+        return page;
+    }
+
     public async managementUserList(data?: IUserListDto): Promise<IUserListDtoResponse> {
         let item = await this.call<IUserListDtoResponse, IUserListDto>(`${MANAGEMENT_USER_URL}`, { data: TraceUtil.addIfNeed(data) });
         item.items = TransformUtil.toClassMany(User, item.items);
@@ -759,6 +773,7 @@ export const LOGIN_URL = PREFIX + 'login';
 export const LOGOUT_URL = PREFIX + 'logout';
 
 export const MANAGEMENT_PAYMENT_STATISTICS_URL = PREFIX + 'management/paymentTransaction/statistics';
+export const MANAGEMENT_ACTION_URL = PREFIX + 'management/action';
 export const MANAGEMENT_USER_URL = PREFIX + 'management/user';
 export const MANAGEMENT_FILE_URL = PREFIX + 'management/file';
 export const MANAGEMENT_CONVERSATION_URL = PREFIX + 'management/conversation';

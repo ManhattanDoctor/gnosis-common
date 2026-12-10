@@ -103,6 +103,7 @@ export enum FileAudioExtension {
     M4A = 'm4a',
 }
 export enum FileVideoExtension {
+    MOV = 'mov',
     MP4 = 'mp4',
     AVI = 'avi',
     WEBM = 'webm',
@@ -118,7 +119,7 @@ export enum FileDocumentExtension {
     JSON = 'json',
     CSV = 'csv',
 }
-export type FileExtension = FileImageExtension | FileDocumentExtension | FileAudioExtension;
+export type FileExtension = FileImageExtension | FileDocumentExtension | FileAudioExtension | FileVideoExtension;
 export const FileSystemExtensions: Array<string> = new Array<string>();
 export const FileImageExtensions: Array<string> = Object.values(FileImageExtension);
 export const FileAudioExtensions: Array<string> = Object.values(FileAudioExtension);
