@@ -4,6 +4,11 @@ import { ICoinAmountLimit } from '../coin';
 import { GroupMemberRole } from '../group';
 
 export enum ActionType {
+    FILE_GROUP_ADDED = 'FILE_GROUP_ADDED',
+    FILE_GROUP_REMOVED = 'FILE_GROUP_REMOVED',
+    USER_TOKEN_ADDED = 'USER_TOKEN_ADDED',
+    USER_TOKEN_CHANGED = 'USER_TOKEN_CHANGED',
+    USER_TOKEN_REMOVED = 'USER_TOKEN_REMOVED',
     GROUP_ADDED = 'GROUP_ADDED',
     GROUP_CHANGED = 'GROUP_CHANGED',
     GROUP_REMOVED = 'GROUP_REMOVED',
@@ -21,6 +26,8 @@ export enum ActionType {
 
 export interface IActionSettings {
     name?: string;
+    expired?: Date;
+    permissions?: Array<string>;
     role?: GroupMemberRole;
     limit?: ICoinAmountLimit;
 }
@@ -28,6 +35,9 @@ export interface IActionSettings {
 export interface IActionDetails {
     previous?: IActionSettings;
     current?: IActionSettings;
+    fileId?: number;
+    fileName?: string;
+    userTokenId?: number;
     invitationId?: number;
     email?: string;
     paymentTransactionId?: number;
