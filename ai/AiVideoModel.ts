@@ -1,12 +1,14 @@
+import { IBytePlusVideoOptions, IBytePlusVideoConsumption } from './model/byteplus';
 import { IOpenRouterVideoOptions } from "./model/openrouter";
 
 export enum AiVideoModel {
+    BYTE_PLUS = 'BYTE_PLUS_VIDEO',
     OPEN_ROUTER = 'OPEN_ROUTER_VIDEO'
 }
 
 export { AI_MODEL_TIMEOUT as AI_VIDEO_TIMEOUT } from './requestTimeout.json';
 
-export type AiModelVideoOptions = IOpenRouterVideoOptions;
+export type AiModelVideoOptions = IOpenRouterVideoOptions | IBytePlusVideoOptions;
 
 /** Детали видео-модели для фронта (getModelDetails): список доступных моделей OpenRouter */
 export interface IAiVideoModelDetails {
@@ -20,7 +22,7 @@ export interface IAiVideoConsumption {
     cost: string;
 }
 
-export type AiModelVideoConsumption = IAiVideoConsumption;
+export type AiModelVideoConsumption = IAiVideoConsumption | IBytePlusVideoConsumption;
 
 /**
  * Ответ видео-задачи. Задача дожидается готовности (поллер доводит генерацию), поэтому в ответе —
