@@ -25,6 +25,7 @@ import { AiConversationTaskResponse, IAiTaskProgress, IAiTaskCost } from '../ai/
 import { File } from '../file';
 import { User, UserToken } from '../user';
 import { IContentGetDto } from './content';
+import type { IHealthLiveGetDtoResponse, IHealthReadyGetDtoResponse, IHealthStandGetDtoResponse } from './health';
 import { IConfigGetDtoResponse } from './config';
 import * as _ from 'lodash';
 import { IAgentAddDto, IAgentAddDtoResponse, IAgentEditDto, IAgentEditDtoResponse, IAgentGetDtoResponse, IAgentListDto, IAgentListDtoResponse } from './agent';
@@ -45,7 +46,7 @@ export class Client extends OpenIdTokenRefreshableTransport {
     //
     // --------------------------------------------------------------------------
 
-    public constructor(logger: ILogger, token: IOpenIdTokenRefreshableManager, url?: string, level?: LoggerLevel) {
+    public constructor(logger: ILogger, token: IOpenIdTokenRefreshableManager | null, url?: string, level?: LoggerLevel) {
         super(logger, { method: 'get', isHandleError: true, isHandleLoading: true, headers: {} });
 
         this.token = token;
@@ -64,13 +65,16 @@ export class Client extends OpenIdTokenRefreshableTransport {
     // --------------------------------------------------------------------------
 
     protected getRefreshable(): Promise<IOpenIdTokenRefreshable> {
-        if (_.isNil(this.token.refresh)) {
+        if (_.isNil(this.token?.refresh)) {
             throw new OpenIdTokenUndefinedError();
         }
         return this.call(OPEN_ID_REFRESH_URL, { data: { token: this.token.refresh.value }, method: 'post' });
     }
 
     protected isSkipCheckRefreshable(path: string): boolean {
+        if (path === HEALTH_STAND_URL || path === this.healthUrl + '/live' || path === this.healthUrl + '/ready') {
+            return true;
+        }
         return [LOGIN_URL, CONFIG_URL, OPEN_ID_REFRESH_URL, OPEN_ID_LOGOUT_URL, OAUTH_URL, 'api/locale'].some(item => path === item || path.startsWith(`${item}/`));
     }
 
@@ -95,6 +99,30 @@ export class Client extends OpenIdTokenRefreshableTransport {
 
     public async configGet(): Promise<IConfigGetDtoResponse> {
         return this.call<IConfigGetDtoResponse, void>(CONFIG_URL);
+    }
+
+    // --------------------------------------------------------------------------
+    //
+    //  Health Methods
+    //
+    // --------------------------------------------------------------------------
+
+    protected get healthUrl(): string {
+        return PREFIX + 'health';
+    }
+
+    public async healthLiveGet(signal?: AbortSignal): Promise<IHealthLiveGetDtoResponse> {
+        return this.call<IHealthLiveGetDtoResponse, void>(this.healthUrl + '/live', { signal });
+    }
+
+    public async healthReadyGet(signal?: AbortSignal): Promise<IHealthReadyGetDtoResponse> {
+        return this.call<IHealthReadyGetDtoResponse, void>(this.healthUrl + '/ready', {
+            signal, validateStatus: status => status === 200 || status === 503
+        });
+    }
+
+    public async healthStandGet(signal?: AbortSignal): Promise<IHealthStandGetDtoResponse> {
+        return this.call<IHealthStandGetDtoResponse, void>(HEALTH_STAND_URL, { signal }, { timeout: 35000 });
     }
 
     // --------------------------------------------------------------------------
@@ -767,6 +795,7 @@ export const COIN_URL = PREFIX + 'coin';
 export const PAYMENT_URL = PREFIX + 'payment';
 export const PAYMENT_TRANSACTION_URL = PREFIX + 'paymentTransaction';
 
+export const HEALTH_STAND_URL = 'health/stand';
 export const CONFIG_URL = PREFIX + 'config';
 export const INIT_URL = PREFIX + 'init';
 export const LOGIN_URL = PREFIX + 'login';
