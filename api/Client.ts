@@ -25,7 +25,7 @@ import { AiConversationTaskResponse, IAiTaskProgress, IAiTaskCost } from '../ai/
 import { File } from '../file';
 import { User, UserToken } from '../user';
 import { IContentGetDto } from './content';
-import type { IHealthLiveGetDtoResponse, IHealthReadyGetDtoResponse, IHealthStandGetDtoResponse } from './health';
+import type { IMaintenanceGetDtoResponse, IHealthLiveGetDtoResponse, IHealthReadyGetDtoResponse, IHealthStandGetDtoResponse } from './health';
 import { IConfigGetDtoResponse } from './config';
 import * as _ from 'lodash';
 import { IAgentAddDto, IAgentAddDtoResponse, IAgentEditDto, IAgentEditDtoResponse, IAgentGetDtoResponse, IAgentListDto, IAgentListDtoResponse } from './agent';
@@ -75,7 +75,7 @@ export class Client extends OpenIdTokenRefreshableTransport {
         if (path === this.healthUrl + '/stand' || path === this.healthUrl + '/live' || path === this.healthUrl + '/ready') {
             return true;
         }
-        return [LOGIN_URL, CONFIG_URL, OPEN_ID_REFRESH_URL, OPEN_ID_LOGOUT_URL, OAUTH_URL, 'api/locale'].some(item => path === item || path.startsWith(`${item}/`));
+        return [LOGIN_URL, CONFIG_URL, MAINTENANCE_URL, OPEN_ID_REFRESH_URL, OPEN_ID_LOGOUT_URL, OAUTH_URL, 'api/locale'].some(item => path === item || path.startsWith(`${item}/`));
     }
 
     public logout(token: string): Promise<void> {
@@ -109,6 +109,10 @@ export class Client extends OpenIdTokenRefreshableTransport {
 
     protected get healthUrl(): string {
         return PREFIX + 'health';
+    }
+
+    public async maintenanceGet(signal?: AbortSignal): Promise<IMaintenanceGetDtoResponse> {
+        return this.call<IMaintenanceGetDtoResponse, void>(MAINTENANCE_URL, { signal });
     }
 
     public async healthLiveGet(signal?: AbortSignal): Promise<IHealthLiveGetDtoResponse> {
@@ -796,6 +800,7 @@ export const PAYMENT_URL = PREFIX + 'payment';
 export const PAYMENT_TRANSACTION_URL = PREFIX + 'paymentTransaction';
 
 export const HEALTH_STAND_URL = 'health/stand';
+export const MAINTENANCE_URL = PREFIX + 'maintenance';
 export const CONFIG_URL = PREFIX + 'config';
 export const INIT_URL = PREFIX + 'init';
 export const LOGIN_URL = PREFIX + 'login';

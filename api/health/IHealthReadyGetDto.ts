@@ -10,6 +10,12 @@ export interface IHealthDependency {
 
 export interface IHealthReadyGetDtoResponse {
     status: HealthStatus;
+    generation?: {
+        isClosed: boolean;
+        manualClosed: boolean;
+        deploymentId: string | null;
+        closedAt: string | null;
+    };
     warnings?: Array<string>;
     checks?: Array<IHealthDependency>;
 }
