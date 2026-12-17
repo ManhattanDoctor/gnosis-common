@@ -10,5 +10,6 @@ export interface IHealthDependency {
 
 export interface IHealthReadyGetDtoResponse {
     status: HealthStatus;
+    warnings?: Array<string>;
     checks?: Array<IHealthDependency>;
 }

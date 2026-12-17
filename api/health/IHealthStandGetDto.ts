@@ -9,5 +9,6 @@ export interface IHealthStandCheck extends IHealthDependency {
 export interface IHealthStandGetDtoResponse {
     site: string;
     checkedAt: number;
+    warnings?: Array<string>;
     checks: Array<IHealthStandCheck>;
 }
