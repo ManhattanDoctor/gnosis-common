@@ -72,7 +72,7 @@ export class Client extends OpenIdTokenRefreshableTransport {
     }
 
     protected isSkipCheckRefreshable(path: string): boolean {
-        if (path === HEALTH_STAND_URL || path === this.healthUrl + '/live' || path === this.healthUrl + '/ready') {
+        if (path === this.healthUrl + '/stand' || path === this.healthUrl + '/live' || path === this.healthUrl + '/ready') {
             return true;
         }
         return [LOGIN_URL, CONFIG_URL, OPEN_ID_REFRESH_URL, OPEN_ID_LOGOUT_URL, OAUTH_URL, 'api/locale'].some(item => path === item || path.startsWith(`${item}/`));
@@ -122,7 +122,7 @@ export class Client extends OpenIdTokenRefreshableTransport {
     }
 
     public async healthStandGet(signal?: AbortSignal): Promise<IHealthStandGetDtoResponse> {
-        return this.call<IHealthStandGetDtoResponse, void>(HEALTH_STAND_URL, { signal }, { timeout: 35000 });
+        return this.call<IHealthStandGetDtoResponse, void>(this.healthUrl + '/stand', { signal }, { timeout: 35000 });
     }
 
     // --------------------------------------------------------------------------
