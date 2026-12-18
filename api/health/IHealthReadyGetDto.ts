@@ -8,7 +8,16 @@ export interface IHealthDependency {
     status?: number;
 }
 
+export interface IHealthProviderBalance {
+    provider: string;
+    checkedAt: number;
+    lastSuccessAt?: number;
+    balanceUsd?: number;
+    error?: string;
+}
+
 export interface IHealthReadyGetDtoResponse {
+    providerBalances?: Array<IHealthProviderBalance>;
     status: HealthStatus;
     generation?: {
         isClosed: boolean;
