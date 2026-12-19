@@ -14,10 +14,16 @@ export enum FileOriginKind {
     PROCESSING = 'PROCESSING',
 }
 
+export interface IVideoResultWarnings {
+    aspectRatio?: { expected: string; actual: string; sourceFrame?: boolean };
+    duration?: { expected: number; actual: number; supportedDurations?: Array<number> };
+}
+
 /** Immutable creation provenance. IDs remain historical references if a source is deleted. */
 export interface IFileOrigin {
     kind: FileOriginKind;
     generation?: IFileGeneration;
+    videoWarnings?: IVideoResultWarnings;
     operationId?: string;
     groupFallback?: boolean;
     directoryFallback?: boolean;
@@ -46,6 +52,9 @@ export class FileOutputSettingsDto implements IFileOutputSettings {
 export class FileOriginDto implements IFileOrigin {
     @ApiPropertyOptional({ type: FileGenerationDto, description: 'Immutable validated request for this generated file; absent on older files' })
     public generation?: IFileGeneration;
+
+    @ApiPropertyOptional({ type: Object, description: 'Differences between requested and measured video properties' })
+    public videoWarnings?: IVideoResultWarnings;
 
     @ApiPropertyOptional({ description: 'Requested team became unavailable before saving' })
     public groupFallback?: boolean;
