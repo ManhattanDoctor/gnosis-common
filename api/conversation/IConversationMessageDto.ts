@@ -1,3 +1,4 @@
+import type { IApplicationContext } from '../../application';
 import { IAiToolConnection } from '../../ai/IAiToolConnection';
 import { IFileOutputSettings, IFileReference } from '../../file';
 import { IPayer } from '../../group/Payer';
@@ -5,6 +6,7 @@ import { ITraceable } from '@ts-core/common';
 import { ConversationMessage, ConversationMessageRole } from '../../conversation';
 
 export interface IConversationMessageAddDto extends ITraceable {
+    application?: IApplicationContext;
     role: ConversationMessageRole;
     text: string;
     references?: Array<IFileReference>;

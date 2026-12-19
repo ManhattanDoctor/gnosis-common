@@ -1,3 +1,4 @@
+import type { IApplicationContext } from '../application';
 import { IFileGeneration, FileGenerationDto } from './IFileGeneration';
 import { ApiPropertyOptional } from '@ts-core/swagger';
 
@@ -35,6 +36,7 @@ export interface IVideoResultWarnings {
 
 /** Immutable creation provenance. IDs remain historical references if a source is deleted. */
 export interface IFileOrigin {
+    application?: IApplicationContext;
     kind: FileOriginKind;
     generation?: IFileGeneration;
     videoTrace?: IVideoGenerationTrace;
@@ -65,6 +67,9 @@ export class FileOutputSettingsDto implements IFileOutputSettings {
 }
 
 export class FileOriginDto implements IFileOrigin {
+    @ApiPropertyOptional({ type: Object, description: 'Unverified application and source supplied at launch' })
+    public application?: IApplicationContext;
+
     @ApiPropertyOptional({ type: FileGenerationDto, description: 'Immutable validated request for this generated file; absent on older files' })
     public generation?: IFileGeneration;
 

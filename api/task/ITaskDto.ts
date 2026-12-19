@@ -1,3 +1,4 @@
+import type { IApplicationContext } from '../../application';
 import { ITraceable } from "@ts-core/common";
 import { IAiTaskCost } from "../../ai/task";
 import { AiModelConsumption, AiModel, AiModelDetails, AiModelOptions, IAiVideoSubmitResponse } from "../../ai";
@@ -6,6 +7,7 @@ import { IPayer } from "../../group";
 import { File, IFileOutputSettings } from '../../file';
 
 export interface ITaskDto<T extends ITaskTask = ITaskTask, M extends ITaskModel = ITaskModel, O extends ITaskOptions = ITaskOptions> extends ITraceable {
+    application?: IApplicationContext;
     task: T;
     model: M;
     options: O;

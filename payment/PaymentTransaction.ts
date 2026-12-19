@@ -1,3 +1,4 @@
+import type { IApplicationContext } from '../application';
 import { File } from '../file';
 import { Type } from 'class-transformer';
 import { CoinId, ICoinAmount, ICoinRate } from '../coin';
@@ -101,6 +102,7 @@ export interface IPaymentTransactionSource {
 }
 
 export interface IPaymentTransactionDetails {
+    application?: IApplicationContext;
     amounts?: Array<ICoinAmount>;
     /** Курсы, использованные при списании */
     rates?: Array<ICoinRate>;
