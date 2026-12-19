@@ -1,3 +1,4 @@
+import type { IApplicationContext } from '../../application';
 import { ITraceable } from '@ts-core/common';
 import { ApiProperty, ApiPropertyOptional } from '@ts-core/swagger';
 import { Type } from 'class-transformer';
@@ -13,6 +14,7 @@ export interface IPaymentTransactionStatisticsGetDto extends ITraceable {
 export interface IManagementPaymentTransactionStatisticsGetDto extends IPaymentTransactionStatisticsGetDto {
     userId?: number;
     groupId?: number;
+    application?: IApplicationContext;
 }
 
 export class StatisticsGroup {
