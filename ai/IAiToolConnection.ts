@@ -17,4 +17,5 @@ export interface IAiToolSettings {
     model: IAiModelReference;
     options?: Partial<AiModelOptions>;
     isLockSelection?: boolean;
+    referenceMode?: 'frames' | 'references';
 }
