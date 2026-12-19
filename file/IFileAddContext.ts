@@ -14,6 +14,20 @@ export enum FileOriginKind {
     PROCESSING = 'PROCESSING',
 }
 
+export interface IVideoGenerationSettings {
+    model: string;
+    duration?: number;
+    aspectRatio?: string;
+    size?: string;
+    referenceMode?: 'frames' | 'references';
+}
+
+export interface IVideoGenerationTrace {
+    requested: IVideoGenerationSettings;
+    submitted: IVideoGenerationSettings;
+    actual?: { duration?: number; aspectRatio?: string };
+}
+
 export interface IVideoResultWarnings {
     aspectRatio?: { expected: string; actual: string; sourceFrame?: boolean };
     duration?: { expected: number; actual: number; supportedDurations?: Array<number> };
@@ -23,6 +37,7 @@ export interface IVideoResultWarnings {
 export interface IFileOrigin {
     kind: FileOriginKind;
     generation?: IFileGeneration;
+    videoTrace?: IVideoGenerationTrace;
     videoWarnings?: IVideoResultWarnings;
     operationId?: string;
     groupFallback?: boolean;
@@ -52,6 +67,9 @@ export class FileOutputSettingsDto implements IFileOutputSettings {
 export class FileOriginDto implements IFileOrigin {
     @ApiPropertyOptional({ type: FileGenerationDto, description: 'Immutable validated request for this generated file; absent on older files' })
     public generation?: IFileGeneration;
+
+    @ApiPropertyOptional({ type: Object, description: 'Requested, submitted and measured video settings' })
+    public videoTrace?: IVideoGenerationTrace;
 
     @ApiPropertyOptional({ type: Object, description: 'Differences between requested and measured video properties' })
     public videoWarnings?: IVideoResultWarnings;
