@@ -26,6 +26,11 @@ export interface IAiModelParameterSchema {
     default?: unknown;
     minimum?: number;
     maximum?: number;
+    'x-videoInput'?: {
+        autoRatio?: boolean;
+        frameRatio?: 'source' | 'crop';
+        referenceDurations?: Array<number>;
+    };
     /** Per-media limits for mixed video-generation references. */
     'x-referenceLimits'?: Record<string, { maxItems: number; maxBytes?: number; minPixels?: number; minSide?: number; maxSide?: number; maxAspectRatio?: number; minDuration?: number; maxTotalDuration?: number; maxCombinedDuration?: number; mimeTypes?: Array<string> }>;
     minItems?: number;
