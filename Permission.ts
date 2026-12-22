@@ -12,6 +12,7 @@ export enum ResourceType {
     FILE = 'file',
     CONVERSATION = 'conversation',
     COIN_BALANCE = 'coin-balance',
+    BILLING_RULE = 'billing-rule',
     AI_MODEL = 'ai-model',
     MCP_SERVER = 'mcp-server',
 }

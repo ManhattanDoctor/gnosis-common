@@ -1,3 +1,4 @@
+import type { IBillingRuleListDto, IBillingRuleListDtoResponse, IBillingRuleAddDto, IBillingRuleEditDto } from './coin';
 import { Action } from '../action';
 import { IActionListDto, IActionListDtoResponse } from './action';
 import { StatisticsGroup, IManagementPaymentTransactionStatisticsGetDto, IPaymentTransactionStatisticsGetDto, IPaymentTransactionStatisticsGetDtoResponse, PaymentTransactionStatistics } from './payment';
@@ -653,6 +654,22 @@ export class Client extends OpenIdTokenRefreshableTransport {
         return this.call<IAiModelListDtoResponse>(AI_MODELS_URL, { data });
     }
 
+    public async billingRuleList(data?: IBillingRuleListDto): Promise<IBillingRuleListDtoResponse> {
+        return this.call<IBillingRuleListDtoResponse>(BILLING_RULE_URL, { data });
+    }
+
+    public async billingRuleAdd(data: IBillingRuleAddDto): Promise<void> {
+        await this.call(BILLING_RULE_URL, { method: 'post', data });
+    }
+
+    public async billingRuleEdit(id: number, data: IBillingRuleEditDto): Promise<void> {
+        await this.call(`${BILLING_RULE_URL}/${id}`, { method: 'put', data });
+    }
+
+    public async billingRuleRemove(id: number): Promise<void> {
+        await this.call(`${BILLING_RULE_URL}/${id}`, { method: 'delete' });
+    }
+
     public async aiModelRecordList(data?: IAiModelRecordListDto): Promise<IAiModelRecordListDtoResponse> {
         const page = await this.call<IAiModelRecordListDtoResponse>(AI_MODEL_MANAGEMENT_URL, { data });
         page.items = TransformUtil.toClassMany(AiModelRecord, page.items);
@@ -792,6 +809,7 @@ export const OPEN_AI_FILE_URL = PREFIX + 'openAi/file';
 export const OPEN_AI_AGENT_URL = PREFIX + 'openAi/agent';
 
 export const COIN_URL = PREFIX + 'coin';
+export const BILLING_RULE_URL = COIN_URL + '/billingRule';
 export const PAYMENT_URL = PREFIX + 'payment';
 export const PAYMENT_TRANSACTION_URL = PREFIX + 'paymentTransaction';
 

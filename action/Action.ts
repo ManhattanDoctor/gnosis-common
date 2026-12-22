@@ -4,6 +4,9 @@ import { ICoinAmountLimit } from '../coin';
 import { GroupMemberRole } from '../group';
 
 export enum ActionType {
+    BILLING_RULE_ADDED = 'BILLING_RULE_ADDED',
+    BILLING_RULE_CHANGED = 'BILLING_RULE_CHANGED',
+    BILLING_RULE_REMOVED = 'BILLING_RULE_REMOVED',
     FILE_GROUP_ADDED = 'FILE_GROUP_ADDED',
     FILE_GROUP_REMOVED = 'FILE_GROUP_REMOVED',
     USER_TOKEN_ADDED = 'USER_TOKEN_ADDED',
@@ -25,6 +28,8 @@ export enum ActionType {
 }
 
 export interface IActionSettings {
+    percent?: string;
+    description?: string;
     name?: string;
     expired?: Date;
     permissions?: Array<string>;
@@ -33,6 +38,8 @@ export interface IActionSettings {
 }
 
 export interface IActionDetails {
+    billingRuleId?: number;
+    billingGroupId?: number;
     previous?: IActionSettings;
     current?: IActionSettings;
     fileId?: number;

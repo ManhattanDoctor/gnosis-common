@@ -1,7 +1,10 @@
 import { ICoinAmount } from '../../coin';
 import { ITaskModel, ITaskOptions, ITaskTask } from './ITaskDto';
 
+import type { IPayer } from '../../group';
+
 export interface ITaskEstimateDto {
+    payer?: IPayer;
     model: ITaskModel;
     options: ITaskOptions;
     task?: ITaskTask;

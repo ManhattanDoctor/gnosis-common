@@ -102,6 +102,7 @@ export interface IPaymentTransactionSource {
 }
 
 export interface IPaymentTransactionDetails {
+    billing?: import('../api/coin/IBillingRuleDto').IBillingCalculation;
     application?: IApplicationContext;
     amounts?: Array<ICoinAmount>;
     /** Курсы, использованные при списании */
