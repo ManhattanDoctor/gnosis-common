@@ -17,6 +17,7 @@ export class CoinRate implements ICoinRate {
     public to: CoinId;
     public value: string;
 
+    public actorId?: number;
     public description?: string;
 
     @Type(() => Date)

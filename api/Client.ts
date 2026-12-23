@@ -1,3 +1,4 @@
+import type { ICoinRateListDto, ICoinRateListDtoResponse, ICoinRateAddDto } from './coin';
 import type { IBillingRuleListDto, IBillingRuleListDtoResponse, IBillingRuleAddDto, IBillingRuleEditDto } from './coin';
 import { Action } from '../action';
 import { IActionListDto, IActionListDtoResponse } from './action';
@@ -654,6 +655,14 @@ export class Client extends OpenIdTokenRefreshableTransport {
         return this.call<IAiModelListDtoResponse>(AI_MODELS_URL, { data });
     }
 
+    public async coinRateList(data?: ICoinRateListDto): Promise<ICoinRateListDtoResponse> {
+        return this.call<ICoinRateListDtoResponse>(COIN_RATE_URL, { data });
+    }
+
+    public async coinRateAdd(data: ICoinRateAddDto): Promise<void> {
+        await this.call(COIN_RATE_URL, { method: 'post', data });
+    }
+
     public async billingRuleList(data?: IBillingRuleListDto): Promise<IBillingRuleListDtoResponse> {
         return this.call<IBillingRuleListDtoResponse>(BILLING_RULE_URL, { data });
     }
@@ -809,6 +818,7 @@ export const OPEN_AI_FILE_URL = PREFIX + 'openAi/file';
 export const OPEN_AI_AGENT_URL = PREFIX + 'openAi/agent';
 
 export const COIN_URL = PREFIX + 'coin';
+export const COIN_RATE_URL = COIN_URL + '/rate';
 export const BILLING_RULE_URL = COIN_URL + '/billingRule';
 export const PAYMENT_URL = PREFIX + 'payment';
 export const PAYMENT_TRANSACTION_URL = PREFIX + 'paymentTransaction';

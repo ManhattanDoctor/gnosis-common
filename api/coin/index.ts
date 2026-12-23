@@ -4,3 +4,4 @@ export * from './ICoinAccountsGetDtoResponse';
 export * from './ICoinBalanceAddDto';
 
 export * from './IBillingRuleDto';
+export * from './ICoinRateDto';
