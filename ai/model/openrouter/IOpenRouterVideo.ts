@@ -38,6 +38,7 @@ export const OPEN_ROUTER_VIDEO_DURATIONS: Array<number> = [4, 6, 8, 10];
  * (первый/последний), по URL картинки. Поддержку image-to-video имеют не все модели (см. каталог OpenRouter).
  */
 export interface IOpenRouterVideoOptions {
+    isEditing?: boolean;
     model: string;
     prompt?: string;
     duration?: number;

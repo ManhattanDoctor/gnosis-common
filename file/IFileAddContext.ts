@@ -16,6 +16,7 @@ export enum FileOriginKind {
 }
 
 export interface IVideoGenerationSettings {
+    isEditing?: boolean;
     model: string;
     duration?: number;
     aspectRatio?: string;
