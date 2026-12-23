@@ -251,6 +251,10 @@ export class Client extends OpenIdTokenRefreshableTransport {
         return this.call<void, ICoinBalanceEditDto>(`${COIN_URL}/balance`, { data: TraceUtil.addIfNeed(data), method: 'post' });
     }
 
+    public async coinBalanceEditStatus(data: ICoinBalanceEditDto & { traceId: string }): Promise<{ applied: boolean }> {
+        return this.call<{ applied: boolean }, ICoinBalanceEditDto>(`${COIN_URL}/balance/status`, { data, method: 'post' });
+    }
+
     //--------------------------------------------------------------------------
     //
     // 	Payment Methods

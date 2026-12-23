@@ -7,6 +7,6 @@ export interface ICoinBalanceEditDto extends ITraceable {
     userId: number;
     coinId: CoinId;
     amount: string;
-    reason?: string;
+    reason: string;
 }
 
