@@ -1,10 +1,12 @@
+import type { AiVendorErrorCode } from '../api/IPublicError';
 import { FileType, FileMime, IFileGeneration } from '../file';
 import { ConversationStatus } from '../conversation';
 import { IPreview } from '../preview';
 
 export enum ArtifactType {
     FILE = 'FILE',
-    CONVERSATION = 'CONVERSATION'
+    CONVERSATION = 'CONVERSATION',
+    MODERATION = 'MODERATION'
 }
 
 export enum ArtifactWorkspace {
@@ -45,4 +47,9 @@ export interface IConversationArtifact extends IArtifactBase {
     isArchived: boolean;
 }
 
-export type IArtifact = IFileArtifact | IConversationArtifact;
+export interface IModerationArtifact extends IArtifactBase {
+    type: ArtifactType.MODERATION;
+    reason: AiVendorErrorCode;
+}
+
+export type IArtifact = IFileArtifact | IConversationArtifact | IModerationArtifact;
