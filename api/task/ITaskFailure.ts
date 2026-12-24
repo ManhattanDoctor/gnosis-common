@@ -1,4 +1,5 @@
 import { IPagination } from '@ts-core/common';
+import type { IPayer } from '../../group';
 
 export enum TaskFailureType {
     IMAGE = 'IMAGE',
@@ -32,3 +33,20 @@ export interface ITaskFailureListDto {
 }
 
 export interface ITaskFailureListDtoResponse extends IPagination<ITaskFailure> {}
+
+export interface IManagementTaskFailure extends Omit<ITaskFailure, 'userId'> {
+    userId: number | null;
+    operationId: string;
+    payer: IPayer;
+    rub?: string | null;
+    usd?: string | null;
+}
+
+export interface IManagementTaskFailureListDto extends ITaskFailureListDto {
+    to?: Date;
+    userId?: number;
+    groupId?: number;
+    operationId?: string;
+}
+
+export interface IManagementTaskFailureListDtoResponse extends IPagination<IManagementTaskFailure> {}

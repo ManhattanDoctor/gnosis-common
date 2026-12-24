@@ -833,6 +833,7 @@ export const INIT_URL = PREFIX + 'init';
 export const LOGIN_URL = PREFIX + 'login';
 export const LOGOUT_URL = PREFIX + 'logout';
 
+export const MANAGEMENT_TASK_FAILURE_LIST_URL = PREFIX + 'management/task/failure/list';
 export const MANAGEMENT_PAYMENT_STATISTICS_URL = PREFIX + 'management/paymentTransaction/statistics';
 export const MANAGEMENT_ACTION_URL = PREFIX + 'management/action';
 export const MANAGEMENT_USER_URL = PREFIX + 'management/user';
