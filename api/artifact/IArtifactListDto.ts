@@ -21,7 +21,6 @@ export interface IArtifactFilter {
 
 export interface IArtifactListDto extends IPaginable<IArtifactFilter>, ITraceable {
     search?: string;
-    includeModeration?: boolean;
 }
 
 export interface IArtifactListDtoResponse extends IPagination<IArtifact> {}
