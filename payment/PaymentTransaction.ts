@@ -45,6 +45,8 @@ export class PaymentTransaction implements ICoinAmount {
     @Type(() => File)
     results?: Array<File>;
 
+    refundTransaction?: PaymentTransaction;
+
     @ApiPropertyOptional({ description: 'Billing operation identifier' })
     operationId?: string;
 
@@ -101,7 +103,16 @@ export interface IPaymentTransactionSource {
     id: number | string;
 }
 
+export interface IPaymentRefund {
+    transactionId: number;
+    operationId?: string;
+    automatic: boolean;
+    actorId?: number;
+    reason?: string;
+}
+
 export interface IPaymentTransactionDetails {
+    refund?: IPaymentRefund;
     billing?: import('../api/coin/IBillingRuleDto').IBillingCalculation;
     application?: IApplicationContext;
     amounts?: Array<ICoinAmount>;

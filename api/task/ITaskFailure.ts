@@ -2,6 +2,7 @@ import { IPagination } from '@ts-core/common';
 import type { IPayer } from '../../group';
 
 export enum TaskFailureType {
+    TASK = 'TASK',
     IMAGE = 'IMAGE',
     VIDEO = 'VIDEO'
 }

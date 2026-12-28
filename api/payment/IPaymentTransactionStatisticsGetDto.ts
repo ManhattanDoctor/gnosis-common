@@ -89,6 +89,15 @@ export class PaymentTransactionStatistics extends PaymentTransactionStatisticsTo
     //
     // --------------------------------------------------------------------------
 
+    @ApiProperty()
+    public charged: string;
+
+    @ApiProperty()
+    public refunded: string;
+
+    @ApiPropertyOptional()
+    public providerCost?: string | null;
+
     @ApiProperty({ enum: CoinId })
     public coinId: CoinId;
 

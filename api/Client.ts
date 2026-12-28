@@ -17,7 +17,7 @@ import { IUserGetDtoResponse, IUserEditDto, IUserEditDtoResponse, UserUID, IUser
 import { ITaskEstimateDto, ITaskEstimateDtoResponse, ITaskApiResponse, ITaskDto, ITaskProgress, ITaskTaskResponse } from './task';
 import { IAiModelGetDtoResponse, IAiModelGetDto, IAiModelListDto, IAiModelListDtoResponse, IAiModelEditDto, IAiModelRecordListDto, IAiModelRecordListDtoResponse } from './ai'
 import { IConversationPatchDto, IConversationPatchDtoResponse, IConversationAddDto, IConversationAddDtoResponse, IConversationEditDto, IConversationEditDtoResponse, IConversationGetDtoResponse, IConversationListDto, IConversationListDtoResponse, IConversationMessageAddDto, IConversationMessageAddDtoResponse, IConversationMessageListDto, IConversationMessageListDtoResponse } from './conversation';
-import { IPaymentListDto, IPaymentListDtoResponse, IPaymentTransactionListDto, IPaymentTransactionListDtoResponse } from './payment';
+import { IPaymentTransactionRefundDto, IPaymentListDto, IPaymentListDtoResponse, IPaymentTransactionListDto, IPaymentTransactionListDtoResponse } from './payment';
 import { CoinStatusGetDtoResponse, ICoinAccountsGetDtoResponse, ICoinBalanceEditDto, ICoinBalanceAddDto, ICoinBalanceAddDtoResponse, ICoinStatusGetDto } from './coin';
 import { IFileTagListDto, IFileTagListDtoResponse, IFileBufferAddDto, IFileAddDtoResponse, IFileListDto, IFileListDtoResponse, IFileGetDtoResponse, IFileContentVectorSearchDtoResponse, IFileContentVectorSearchDto, IFileContentVectorSplitDtoResponse, IFileContentAnonymizeDto, IFileContentAnonymizeDtoResponse, IFileContentDeanonymizeDto, IFileContentDeanonymizeDtoResponse, IFileContentVectorGetDtoResponse, IFileEditDto, IFileEditDtoResponse, IFileLinkAddDto, IFileDirectoryAddDto, IFileContentVectorAddDto, IFileContentVectorSplitDto } from './file';
 import { Conversation, ConversationMessage } from '../conversation';
@@ -265,6 +265,11 @@ export class Client extends OpenIdTokenRefreshableTransport {
         let item = await this.call<IPaymentListDtoResponse, IPaymentListDto>(PAYMENT_URL, { data: TraceUtil.addIfNeed(data) });
         item.items = TransformUtil.toClassMany(Payment, item.items);
         return item;
+    }
+
+    public async paymentTransactionRefund(data: IPaymentTransactionRefundDto): Promise<PaymentTransaction> {
+        const item = await this.call<PaymentTransaction, IPaymentTransactionRefundDto>(`${PAYMENT_TRANSACTION_URL}/refund`, { data: TraceUtil.addIfNeed(data), method: 'post' });
+        return TransformUtil.toClass(PaymentTransaction, item);
     }
 
     public async paymentTransactionList(data?: IPaymentTransactionListDto): Promise<IPaymentTransactionListDtoResponse> {
@@ -833,7 +838,8 @@ export const INIT_URL = PREFIX + 'init';
 export const LOGIN_URL = PREFIX + 'login';
 export const LOGOUT_URL = PREFIX + 'logout';
 
-export const MANAGEMENT_TASK_FAILURE_LIST_URL = PREFIX + 'management/task/failure/list';
+export const MANAGEMENT_GENERATION_URL = PREFIX + 'management/generation';
+export const MANAGEMENT_TASK_FAILURE_URL = PREFIX + 'management/task/failure';
 export const MANAGEMENT_PAYMENT_STATISTICS_URL = PREFIX + 'management/paymentTransaction/statistics';
 export const MANAGEMENT_ACTION_URL = PREFIX + 'management/action';
 export const MANAGEMENT_USER_URL = PREFIX + 'management/user';
