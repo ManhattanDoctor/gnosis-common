@@ -68,6 +68,23 @@ export class PaymentTransactionStatisticsUser extends PaymentTransactionStatisti
     public userId: number;
 }
 
+export interface IManagementModelStatistics {
+    model: string;
+    starts: number;
+    errors: number;
+    amount: string;
+    providerCost?: string | null;
+    marginPercent?: string | null;
+}
+
+export interface IManagementDashboard {
+    registrations: number;
+    activeUsers: number;
+    starts: number;
+    errors: number;
+    models: Array<IManagementModelStatistics>;
+}
+
 export class PaymentTransactionStatisticsModel {
     // --------------------------------------------------------------------------
     //
@@ -80,6 +97,9 @@ export class PaymentTransactionStatisticsModel {
 
     @ApiProperty()
     public amount: string;
+
+    @ApiPropertyOptional()
+    public providerCost?: string | null;
 }
 
 export class PaymentTransactionStatistics extends PaymentTransactionStatisticsTotal implements ICoinAmount {
@@ -97,6 +117,9 @@ export class PaymentTransactionStatistics extends PaymentTransactionStatisticsTo
 
     @ApiPropertyOptional()
     public providerCost?: string | null;
+
+    @ApiPropertyOptional({ type: 'object', additionalProperties: true })
+    public dashboard?: IManagementDashboard;
 
     @ApiProperty({ enum: CoinId })
     public coinId: CoinId;

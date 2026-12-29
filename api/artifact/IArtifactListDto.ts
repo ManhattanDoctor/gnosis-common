@@ -21,6 +21,10 @@ export interface IArtifactFilter {
 
 export interface IArtifactListDto extends IPaginable<IArtifactFilter>, ITraceable {
     search?: string;
+    model?: string;
+    from?: Date;
+    /** Exclusive upper bound of the activity period. */
+    to?: Date;
 }
 
 export interface IArtifactListDtoResponse extends IPagination<IArtifact> {}
