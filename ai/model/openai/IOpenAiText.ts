@@ -22,6 +22,10 @@ export enum OpenAiTextModel {
     GPT_56_LUNA = 'gpt-5.6-luna',
 
     GPT_6_ASTRA = 'gpt-6-astra',
+    GPT_63_ASTRA = 'gpt-6.3-astra',
+    GPT_62_SOL = 'gpt-6.2-sol',
+    GPT_61_TERRA = 'gpt-6.1-terra',
+    GPT_6_LUNA = 'gpt-6-luna',
 
     GPT_55 = 'gpt-5.5',
     GPT_55_PRO = 'gpt-5.5-pro',
@@ -72,6 +76,10 @@ export const OPEN_AI_TEXT_MODELS_ACTUAL: Array<OpenAiTextModel> = [
     OpenAiTextModel.GPT_56_SOL,
     OpenAiTextModel.GPT_56_LUNA,
     OpenAiTextModel.GPT_6_ASTRA,
+    OpenAiTextModel.GPT_63_ASTRA,
+    OpenAiTextModel.GPT_62_SOL,
+    OpenAiTextModel.GPT_61_TERRA,
+    OpenAiTextModel.GPT_6_LUNA,
     OpenAiTextModel.GPT_55,
     OpenAiTextModel.GPT_55_PRO,
     OpenAiTextModel.GPT_54,
@@ -129,6 +137,10 @@ export function getMaxTokens(model: OpenAiTextModel): number {
             return 16_385;
         // GPT-6 and GPT-5.4+ ship a 1.05M context window
         case OpenAiTextModel.GPT_6_ASTRA:
+        case OpenAiTextModel.GPT_63_ASTRA:
+        case OpenAiTextModel.GPT_62_SOL:
+        case OpenAiTextModel.GPT_61_TERRA:
+        case OpenAiTextModel.GPT_6_LUNA:
         case OpenAiTextModel.GPT_56_SOL:
         case OpenAiTextModel.GPT_56_TERRA:
         case OpenAiTextModel.GPT_56_LUNA:
@@ -171,6 +183,10 @@ export function getMaxTokens(model: OpenAiTextModel): number {
 export function isSupportSampling(model: OpenAiTextModel): boolean {
     switch (model) {
         case OpenAiTextModel.GPT_6_ASTRA:
+        case OpenAiTextModel.GPT_63_ASTRA:
+        case OpenAiTextModel.GPT_62_SOL:
+        case OpenAiTextModel.GPT_61_TERRA:
+        case OpenAiTextModel.GPT_6_LUNA:
         case OpenAiTextModel.GPT_56_SOL:
         case OpenAiTextModel.GPT_56_TERRA:
         case OpenAiTextModel.GPT_56_LUNA:
