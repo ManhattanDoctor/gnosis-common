@@ -1,3 +1,4 @@
+import type { IAiTaskCost } from '../../ai/task';
 import type { IApplicationContext } from '../../application';
 import { IAiToolConnection } from '../../ai/IAiToolConnection';
 import { IFileOutputSettings, IFileReference } from '../../file';
@@ -15,7 +16,7 @@ export interface IConversationMessageAddDto extends ITraceable {
     settings?: IConversationRequestSettings;
 }
 
-export type IConversationMessageAddDtoResponse = ConversationMessage;
+export type IConversationMessageAddDtoResponse = ConversationMessage & { cost?: IAiTaskCost };
 
 export interface IConversationRequestSettings {
     payer?: IPayer | null;
